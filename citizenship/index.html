@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Citizenship - United Kingdom of Solmeria</title>
+<link rel="icon" href="../static/img/icon.png">
+<link rel="stylesheet" href="../static/css/index.css?v=1">
+<style>
+    .citizenship-layout {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: flex-start;
+        justify-content: center;
+        margin-top: 1.5rem;
+    }
+    .citizenship-layout iframe {
+        border: 0;
+        max-width: 100%;
+    }
+    .form-frame {
+        flex: 1 1 560px;
+        height: 800px;
+    }
+    .lookup-frame {
+        flex: 1 1 420px;
+        height: 800px;
+    }
+</style>
+</head>
+<body>
+    <div class="title-bar">
+        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
+        <nav class="title-nav" id="title-nav"></nav>
+        <script>
+            fetch("../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
+        </script>
+    </div>
+    <div class="banner">Citizenship</div>
+    <main>
+        <p>
+         As we can see, you want to become a Citizen of Solmeria! You have come to the right place. (NOTE: The Citizen Lookup may take up to 24 hours to show newly registered citizens.)
+        </p>
+
+        <div class="citizenship-layout">
+            <iframe class="form-frame"
+                    src="https://docs.google.com/forms/d/e/1FAIpQLSf7JKyCi-R6qQLJpUPJ9ojvp6KLf9da396QPreRxdncd470sw/viewform?embedded=true"
+                    title="Citizenship Form"
+                    loading="lazy">Loading…</iframe>
+
+            <iframe class="lookup-frame"
+                    src="iframe/page.html"
+                    title="Citizen Lookup"
+                    loading="lazy"></iframe>
+        </div>
+    </main>
+    <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+</body>
+</html>

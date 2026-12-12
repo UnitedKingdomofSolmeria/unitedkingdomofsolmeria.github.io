@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Solmeria Media - United Kingdom of Solmeria</title>
+<link rel="icon" href="../static/img/icon.png">
+<link rel="stylesheet" href="../static/css/index.css?v=1">
+</head>
+<body>
+    <div class="title-bar">
+        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
+        <nav class="title-nav" id="title-nav"></nav>
+        <script>
+            fetch("../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
+        </script>
+    </div>
+    <div class="banner">Solmeria Media</div>
+    <main>
+        <h1>
+         Media of Solmeria
+        </h1>
+        <p>
+         <a href="https://www.youtube.com/@UnitedKingdomofSolmeria">
+          YouTube
+         </a>
+        </p>
+        <p>
+         <a href="https://bsky.app/profile/kingdomofsolmeria.bsky.social">
+          Bluesky
+         </a>
+        </p>
+        <p>
+         <a href="https://www.facebook.com/profile.php?id=61591438658250">
+          Facebook
+         </a>
+        </p>
+        <p>
+         The following links provided above are to the government's media channels
+        </p>
+    </main>
+    <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+</body>
+</html>

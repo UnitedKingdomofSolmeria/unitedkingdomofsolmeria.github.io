@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Executive Orders - United Kingdom of Solmeria</title>
+<link rel="icon" href="../../static/img/icon.png">
+<link rel="stylesheet" href="../../static/css/index.css?v=1">
+</head>
+<body>
+    <div class="title-bar">
+        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
+        <nav class="title-nav" id="title-nav"></nav>
+        <script>
+            fetch("../../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
+        </script>
+    </div>
+    <div class="banner">Executive Orders</div>
+    <main>
+        <p>
+         <a href="https://files.solmeria.org/executiveorders/EO_1-1.pdf">
+          Num 1-1
+         </a>
+         . - An Executive Order to direct the Ministry of Citizen Affairs to use the Google Sheets database for citizen data (July 16, 2026)
+        </p>
+        <p>
+         <a href="https://files.solmeria.org/executiveorders/WRIT_OF_ELECTION_1-2.pdf">
+          Num 1-2.
+         </a>
+         - An Executive Order to issue a Writ of Election for the First Seat in the House of Assembly
+        </p>
+    </main>
+    <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+</body>
+</html>

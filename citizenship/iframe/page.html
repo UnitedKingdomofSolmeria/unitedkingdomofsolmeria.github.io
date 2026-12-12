@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Citizen Lookup</title>
+  <style>
+    body {
+      font-family: Arial, sans-serif;
+      max-width: 500px;
+      margin: 60px auto;
+      padding: 0 20px;
+      text-align: center;
+    }
+    h1 { margin-bottom: 8px; color: #888; }
+    p { color: #555; margin-bottom: 24px; }
+    input {
+      width: 100%;
+      padding: 10px 14px;
+      font-size: 16px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      box-sizing: border-box;
+      margin-bottom: 10px;
+    }
+    button {
+      padding: 10px 28px;
+      font-size: 16px;
+      background: #2563eb;
+      color: white;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    #result {
+      margin-top: 24px;
+      padding: 16px;
+      border-radius: 8px;
+      display: none;
+      text-align: left;
+    }
+    #result.found { background: #f0fdf4; border: 1px solid #86efac; }
+    #result.notfound { background: #fff7ed; border: 1px solid #fdba74; }
+    #result.error { background: #fef2f2; border: 1px solid #fca5a5; }
+    #result .name { font-size: 20px; font-weight: bold; margin-bottom: 6px; }
+    #result .nation { color: #555; font-size: 15px; }
+    #result .nation span { font-weight: bold; color: #111; }
+  </style>
+</head>
+<body>
+  <h1>Citizen Lookup</h1>
+  <p>Enter your name to check if you're in our database.</p>
+
+  <input type="text" id="nameInput" placeholder="Your name…" />
+  <br>
+  <button onclick="search()">Search</button>
+
+  <div id="result"></div>
+
+  <script>
+    const CSV_URL = "https://lucky-tree-5251.untitledmanifoldguy.workers.dev/?url=https://docs.google.com/spreadsheets/d/e/2PACX-1vQC7D0UponaFq2AgoCIpK3wNSAQ645-ljvMsFHW8M-53OjQXH0nASFuf8-E3XKJzj_rbB8ywIEafnZc/pub?output=csv";
+
+    document.getElementById('nameInput').addEventListener('keydown', e => {
+      if (e.key === 'Enter') search();
+    });
+
+    function parseCSV(text) {
+      const lines = text.trim().split(/\r?\n/);
+      const headers = splitRow(lines[0]);
+      return lines.slice(1).filter(l => l.trim()).map(l => {
+        const cols = splitRow(l);
+        const obj = {};
+        headers.forEach((h, i) => obj[h.trim()] = (cols[i] || '').trim());
+        return obj;
+      });
+    }
+
+    function splitRow(row) {
+      const result = []; let cur = '', inQ = false;
+      for (let i = 0; i < row.length; i++) {
+        const c = row[i];
+        if (c === '"' && !inQ) inQ = true;
+        else if (c === '"' && inQ && row[i+1] === '"') { cur += '"'; i++; }
+        else if (c === '"' && inQ) inQ = false;
+        else if (c === ',' && !inQ) { result.push(cur); cur = ''; }
+        else cur += c;
+      }
+      result.push(cur);
+      return result;
+    }
+
+    function show(type, html) {
+      const el = document.getElementById('result');
+      el.className = type;
+      el.style.display = 'block';
+      el.innerHTML = html;
+    }
+
+    async function search() {
+      const query = document.getElementById('nameInput').value.trim();
+      if (!query) return;
+
+      show('', '<p style="color:#888;text-align:center">Searching…</p>');
+
+      try {
+        const res = await fetch(CSV_URL);
+        if (!res.ok) throw new Error();
+        const rows = parseCSV(await res.text());
+
+        const nameCol = Object.keys(rows[0]).find(h => h.toLowerCase().includes('what is your name'));
+        const nationCol = Object.keys(rows[0]).find(h => h.toLowerCase().includes('citizen of'));
+
+        const matches = rows.filter(r => (r[nameCol] || '').toLowerCase().includes(query.toLowerCase()));
+
+        if (matches.length === 0) {
+          show('notfound', `<p>No citizen found matching <strong>${esc(query)}</strong>.<br><span style="font-size:14px;color:#888">Double-check your spelling or contact an admin.</span></p>`);
+        } else {
+          const cards = matches.map(m => `
+            <div class="name">✅ ${esc(m[nameCol])}</div>
+            ${nationCol ? `<div class="nation">Citizenship: <span>${esc(m[nationCol] || 'N/A')}</span></div>` : ''}
+          `).join('<hr style="margin:12px 0;border:none;border-top:1px solid #ccc">');
+          show('found', cards);
+        }
+      } catch {
+        show('error', '<p>Could not load the database. Please try again later.</p>');
+      }
+    }
+
+    function esc(s) {
+      return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+    }
+  </script>
+</body>
+</html>
