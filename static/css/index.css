@@ -40,6 +40,9 @@ footer {
 .nav-brand {
     margin-right: 24px;
     padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 10pz;
 }
 
 .nav-brand a {
