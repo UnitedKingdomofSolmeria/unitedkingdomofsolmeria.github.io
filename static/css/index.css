@@ -1,27 +1,190 @@
-body{margin:0;min-height:100vh;display:flex;flex-direction:column;color:black;background:lightgrey;font-family:"IBM Plex Sans",sans-serif}
-main{flex:1;padding:20px;max-width:900px;margin:0 auto;width:100%;box-sizing:border-box}
-footer{color:black;background:aliceblue;text-align:center;padding:12px}
 
-/* Solid black nav bar */
-.title-bar{background:#000;color:#fff;min-height:56px;padding:0 30px;display:flex;align-items:center;flex-wrap:wrap;font-weight:600;font-size:16px}
-.title-text{margin-right:24px;padding:12px 0}
-.title-text a{color:#fff;text-decoration:none}
-.title-nav{margin-left:auto;display:flex;align-items:center;flex-wrap:wrap;gap:4px}
-.title-nav a,.dropbtn{color:#fff;text-decoration:none;font-size:14px;font-weight:500;padding:18px 14px;background:transparent;border:none;cursor:pointer;font-family:inherit}
-.title-nav a:hover,.dropbtn:hover,.dropdown:focus-within .dropbtn{background:dimgray}
-.dropdown{position:relative}
-.dropdown-content{display:none;position:absolute;left:0;top:100%;min-width:230px;background:#000;border-top:1px solid dimgray;z-index:1000}
-.dropdown-content a{display:block;padding:12px 16px}
-.dropdown:hover .dropdown-content,.dropdown:focus-within .dropdown-content{display:block}
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    color: black;
+    background: lightgrey;
+    font-family: "IBM Plex Sans", sans-serif;
+}
 
-.banner{background:#000;color:#fff;font-size:clamp(24px,6vw,48px);font-weight:400;text-transform:uppercase;text-align:center;margin:60px auto 0;padding:40px clamp(16px,8vw,130px);width:fit-content;max-width:calc(100% - 32px);box-sizing:border-box}
-main h1,main p{text-align:left}
-main p{line-height:1.6}
-.nav-band{background:gainsboro;margin-top:40px;padding:32px clamp(16px,6vw,90px);display:flex;flex-wrap:wrap;justify-content:center;gap:32px}
-.nav-band a{background:#000;color:#fff;text-decoration:none;text-transform:uppercase;font-size:16px;font-weight:500;padding:0 18px;height:44px;line-height:44px}
-.nav-band a:hover{background:dimgray}
-.about-card{background:whitesmoke;border:1px solid white;border-radius:12px;padding:4px 24px 20px;margin:24px 0}
-.about-card h2{margin:20px 0 8px}
-.about-card ul{margin:8px 0;padding-left:22px;line-height:1.7}
-.todo{background:#fff;border:2px dashed gray;padding:12px 16px;margin:24px 0}
-@media(max-width:700px){.title-bar{padding:0 12px}.title-nav a,.dropbtn{padding:12px 10px}.dropdown-content{position:static;border-top:0}}
+main {
+    flex: 1;
+    padding: 20px;
+    max-width: 900px;
+    margin: 0 auto;
+    width: 100%;
+    box-sizing: border-box;
+}
+
+footer {
+    color: black;
+    background: aliceblue;
+    text-align: center;
+    padding: 12px;
+}
+
+.title-bar {
+    background: #000;
+    color: #fff;
+    min-height: 56px;
+    padding: 0 30px;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    font-weight: 600;
+    font-size: 16px;
+}
+
+.title-text {
+    margin-right: 24px;
+    padding: 12px 0;
+}
+
+.title-text a {
+    color: #fff;
+    text-decoration: none;
+}
+
+.title-nav {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 4px;
+}
+
+.title-nav a,
+.dropbtn {
+    color: #fff;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: 500;
+    padding: 18px 14px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+.title-nav a:hover,
+.dropbtn:hover,
+.dropdown:focus-within .dropbtn {
+    background: dimgray;
+}
+
+.dropdown {
+    position: relative;
+}
+
+.dropdown-content {
+    display: none;
+    position: absolute;
+    left: 0;
+    top: 100%;
+    min-width: 230px;
+    background: #000;
+    border-top: 1px solid dimgray;
+    z-index: 1000;
+}
+
+.dropdown-content a {
+    display: block;
+    padding: 12px 16px;
+}
+
+.dropdown:hover .dropdown-content,
+.dropdown:focus-within .dropdown-content {
+    display: block;
+}
+
+.banner {
+    background: #000;
+    color: #fff;
+    font-size: clamp(24px, 6vw, 48px);
+    font-weight: 400;
+    text-transform: uppercase;
+    text-align: center;
+    margin: 60px auto 0;
+    padding: 40px clamp(16px, 8vw, 130px);
+    width: fit-content;
+    max-width: calc(100% - 32px);
+    box-sizing: border-box;
+}
+
+main h1,
+main p {
+    text-align: left;
+}
+
+main p {
+    line-height: 1.6;
+}
+
+.nav-band {
+    background: gainsboro;
+    margin-top: 40px;
+    padding: 32px clamp(16px, 6vw, 90px);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 32px;
+}
+
+.nav-band a {
+    background: #000dc4;
+    color: #fff;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 16px;
+    font-weight: 500;
+    padding: 0 18px;
+    height: 44px;
+    line-height: 44px;
+}
+
+.nav-band a:hover {
+    background: dimgray;
+}
+
+.about-card {
+    background: whitesmoke;
+    border: 1px solid white;
+    border-radius: 12px;
+    padding: 4px 24px 20px;
+    margin: 24px 0;
+}
+
+.about-card h2 {
+    margin: 20px 0 8px;
+}
+
+.about-card ul {
+    margin: 8px 0;
+    padding-left: 22px;
+    line-height: 1.7;
+}
+
+.todo {
+    background: #fff;
+    border: 2px dashed gray;
+    padding: 12px 16px;
+    margin: 24px 0;
+}
+
+@media (max-width: 700px) {
+    .title-bar {
+        padding: 0 12px;
+    }
+
+    .title-nav a,
+    .dropbtn {
+        padding: 12px 10px;
+    }
+
+    .dropdown-content {
+        position: static;
+        border-top: 0;
+    }
+}
