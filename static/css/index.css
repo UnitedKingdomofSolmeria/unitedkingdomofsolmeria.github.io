@@ -25,7 +25,7 @@ footer {
     padding: 12px;
 }
 
-.title-bar {
+.nav-bar {
     background: #0704e0;
     color: #fff;
     min-height: 56px;
@@ -37,17 +37,17 @@ footer {
     font-size: 16px;
 }
 
-.title-text {
+.nav-brand {
     margin-right: 24px;
     padding: 12px 0;
 }
 
-.title-text a {
+.nav-brand a {
     color: #fff;
     text-decoration: none;
 }
 
-.title-nav {
+.nav-links {
     margin-left: auto;
     display: flex;
     align-items: center;
@@ -55,8 +55,8 @@ footer {
     gap: 4px;
 }
 
-.title-nav a,
-.dropbtn {
+.nav-links a,
+.nav-dropbtn {
     color: #fff;
     text-decoration: none;
     font-size: 14px;
@@ -68,34 +68,34 @@ footer {
     font-family: inherit;
 }
 
-.title-nav a:hover,
-.dropbtn:hover,
-.dropdown:focus-within .dropbtn {
-    background: dimgray;
+.nav-links a:hover,
+.nav-dropbtn:hover,
+.nav-dropdown:focus-within .nav-dropbtn {
+    background: #2522ff;
 }
 
-.dropdown {
+.nav-dropdown {
     position: relative;
 }
 
-.dropdown-content {
+.nav-dropdown-content {
     display: none;
     position: absolute;
     left: 0;
     top: 100%;
     min-width: 230px;
-    background: #000;
+    background: #0704e0;
     border-top: 1px solid dimgray;
     z-index: 1000;
 }
 
-.dropdown-content a {
+.nav-dropdown-content a {
     display: block;
     padding: 12px 16px;
 }
 
-.dropdown:hover .dropdown-content,
-.dropdown:focus-within .dropdown-content {
+.nav-dropdown:hover .nav-dropdown-content,
+.nav-dropdown:focus-within .nav-dropdown-content {
     display: block;
 }
 
@@ -174,16 +174,16 @@ main p {
 }
 
 @media (max-width: 700px) {
-    .title-bar {
+    .nav-bar {
         padding: 0 12px;
     }
 
-    .title-nav a,
-    .dropbtn {
+    .nav-links a,
+    .nav-dropbtn {
         padding: 12px 10px;
     }
 
-    .dropdown-content {
+    .nav-dropdown-content {
         position: static;
         border-top: 0;
     }
