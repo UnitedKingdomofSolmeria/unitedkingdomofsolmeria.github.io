@@ -8,24 +8,14 @@
 <link rel="stylesheet" href="../../static/css/index.css?v=1">
 </head>
 <body>
-    <div class="nav-bar">
-    <div class="nav-brand"><a href="/">United Kingdom of Solmeria</a></div>
-    <nav class="nav-links" id="site-navigation"></nav>
-</div>
-<script>
-    fetch("/static/nav.html")
-        .then(response => {
-            if (!response.ok) {
-                throw new Error("Navigation could not be loaded.");
-            }
-            return response.text();
-        })
-        .then(html => {
-            document.getElementById("site-navigation").innerHTML = html;
-        })
-        .catch(error => console.error(error));
-</script>
-<div class="banner">Treaties</div>
+    <div class="title-bar">
+        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
+        <nav class="title-nav" id="title-nav"></nav>
+        <script>
+            fetch("../../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
+        </script>
+    </div>
+    <div class="banner">Treaties</div>
     <main>
         <h1>
          A List of International Treaties, Conventions, and Agreements to Which the United Kingdom of Solmeria is a Party
