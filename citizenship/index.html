@@ -30,14 +30,24 @@
 </style>
 </head>
 <body>
-    <div class="title-bar">
-        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
-        <nav class="title-nav" id="title-nav"></nav>
-        <script>
-            fetch("../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
-        </script>
-    </div>
-    <div class="banner">Citizenship</div>
+    <div class="nav-bar">
+    <div class="nav-brand"><a href="/">United Kingdom of Solmeria</a></div>
+    <nav class="nav-links" id="site-navigation"></nav>
+</div>
+<script>
+    fetch("/static/nav.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Navigation could not be loaded.");
+            }
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById("site-navigation").innerHTML = html;
+        })
+        .catch(error => console.error(error));
+</script>
+<div class="banner">Citizenship</div>
     <main>
         <p>
          As we can see, you want to become a Citizen of Solmeria! You have come to the right place. (NOTE: The Citizen Lookup may take up to 24 hours to show newly registered citizens.)

@@ -8,14 +8,24 @@
 <link rel="stylesheet" href="../static/css/index.css?v=1">
 </head>
 <body>
-    <div class="title-bar">
-        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
-        <nav class="title-nav" id="title-nav"></nav>
-        <script>
-            fetch("../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
-        </script>
-    </div>
-    <div class="banner">Members of the Government</div>
+    <div class="nav-bar">
+    <div class="nav-brand"><a href="/">United Kingdom of Solmeria</a></div>
+    <nav class="nav-links" id="site-navigation"></nav>
+</div>
+<script>
+    fetch("/static/nav.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Navigation could not be loaded.");
+            }
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById("site-navigation").innerHTML = html;
+        })
+        .catch(error => console.error(error));
+</script>
+<div class="banner">Members of the Government</div>
     <main>
         <img alt="" src="https://lh7-us.googleusercontent.com/sitesv-images-rt/APXyLQeKlOQoAObgR644kCPHkA3MLh3p9Pb8OO1mO_qymXTqhKRWYyt1_3BDrkV2N7Yr9HPraAqaDRwcA25OqqauB6yewT8AyTEVV87h7vNMVLo6TFyfv7ZiMySpnLhppFNM2h4O5SdO0S7ODH-mJgn9xB0DojKcHUCEs44Ngd3Rj-p85MUK67Zm3BU89mfs8_tkTvuOsnrtfivRvBkFW9mh5PBAIMpKBJKPo-q12n6J=w1280" style="max-width:100%"/>
         <h1>

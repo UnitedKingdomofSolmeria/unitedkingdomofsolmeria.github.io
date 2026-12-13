@@ -8,14 +8,24 @@
 <link rel="stylesheet" href="../../static/css/index.css?v=1">
 </head>
 <body>
-    <div class="title-bar">
-        <div class="title-text"><a href="/">United Kingdom of Solmeria</a></div>
-        <nav class="title-nav" id="title-nav"></nav>
-        <script>
-            fetch("../../static/nav.html").then(r => r.text()).then(h => document.getElementById("title-nav").innerHTML = h);
-        </script>
-    </div>
-    <div class="banner">Solmere Constitution and More</div>
+    <div class="nav-bar">
+    <div class="nav-brand"><a href="/">United Kingdom of Solmeria</a></div>
+    <nav class="nav-links" id="site-navigation"></nav>
+</div>
+<script>
+    fetch("/static/nav.html")
+        .then(response => {
+            if (!response.ok) {
+                throw new Error("Navigation could not be loaded.");
+            }
+            return response.text();
+        })
+        .then(html => {
+            document.getElementById("site-navigation").innerHTML = html;
+        })
+        .catch(error => console.error(error));
+</script>
+<div class="banner">Solmere Constitution and More</div>
     <main>
         <p>
          On October 25th, 2026, I, King Nolan, found the earliest document in my "Word Doc" folder on my PC that would become Solmeria. I found the Constitution of the Republic of Solmere. In that same folder more documents, including the Articles of Incorporation and the Bill of Rights from a time when it seems no Constitution can be found. I have linked below all files found in the Solmere folder.
