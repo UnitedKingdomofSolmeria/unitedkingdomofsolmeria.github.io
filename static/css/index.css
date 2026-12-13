@@ -47,6 +47,11 @@ footer {
     text-decoration: none;
 }
 
+.nav-brand img {
+    height: 40px;
+    width: auto;
+}
+
 .nav-links {
     margin-left: auto;
     display: flex;
