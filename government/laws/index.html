@@ -48,7 +48,7 @@ document.addEventListener("DOMContentLoaded", async () => {
     const container = document.getElementById("laws-list");
 
     try {
-        const response = await fetch("/government/laws/laws.json");
+        const response = await fetch("/government/laws.json");
 
         if (!response.ok) {
             throw new Error(`HTTP ${response.status}: ${response.statusText}`);
