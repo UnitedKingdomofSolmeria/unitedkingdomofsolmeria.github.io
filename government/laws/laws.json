@@ -1,7 +1,16 @@
 [
-    {
+  {
     "month": "December 2026",
     "entries": [
+      {
+        "date": "2026-12-14",
+        "designation": "M-A",
+        "type": "Royal Decree",
+        "title": "Test",
+        "url": "https://solmeria.org",
+        "number": "1",
+        "note": "1"
+      },
       {
         "date": "2026-12-02",
         "designation": "A",
@@ -426,4 +435,4 @@
       }
     ]
   }
-]
+]\n
