@@ -20,60 +20,39 @@
     </div>
     <div class="banner">Governing Documents</div>
     <main>
-        <p>
-         -- In Effect --
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/Constitution_of_the_United_Kingdom_of_Solmeria.pdf">
-          Constitution of the United Kingdom of Solmeria
-         </a>
-        </p>
-        <p>
-         -- Not in effect --
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/Constitution_of_the_United_Kingdom_of_Solmeria_August.pdf">
-          Constitution of the United Kingdom of Solmeria
-         </a>
-         (As ratified on August 1, 2026/No amendments)
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/Constitution_of_the_United_Kingdom_of_Solmeria_AMENDED_August.pdf">
-          Constitution of the United Kingdom of Solmeria
-         </a>
-         (With Amendment of August 1, 2026 C0nstitution)
-        </p>
-        <br/>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/Constitution_of_the_Federated_Kingdom_of_Solmeria.pdf">
-          Constitution of the Federated Kingdom of Solmeria
-         </a>
-        </p>
-        <br/>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/second_constitution_of_solmeria.pdf">
-          Second Constitution of Solmeria
-         </a>
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/first_constitution_of_solmeria.pdf">
-          First Constitution of Solmeria
-         </a>
-        </p>
-        <br/>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/solmeria_royal_charter.pdf">
-          Royal Charter of Solmeria
-         </a>
-        </p>
-        <br/>
-        <p>
-         <a href="https://files.solmeria.org/governingdocuments/solmeria_governing_charter.pdf">
-          Governing Charter of Solmeria
-         </a>
-         - Original Document that we used! -
-        </p>
+        <p>Governing documents of the United Kingdom of Solmeria.</p>
+        <div id="document-list"><p>Loading...</p></div>
     </main>
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("document-list");
+    try {
+        const response = await fetch("/government/governing-documents.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error("The JSON file must contain an array.");
+        container.replaceChildren();
+        let lastStatus = null;
+        entries.forEach(entry => {
+            const status = entry.status || "In Effect";
+            if (status !== lastStatus) {
+                const heading = document.createElement("p");
+                heading.textContent = "-- " + status + " --";
+                container.append(heading); lastStatus = status;
+            }
+            const p = document.createElement("p");
+            const a = document.createElement("a");
+            a.href = entry.url; a.textContent = entry.title;
+            a.target = "_blank"; a.rel = "noopener noreferrer";
+            p.append(a); container.append(p);
+        });
+    } catch (error) {
+        container.textContent = "Error loading documents: " + error.message;
+        console.error(error);
+    }
+});
+</script>
 </body>
 </html>

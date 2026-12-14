@@ -20,22 +20,39 @@
     </div>
     <div class="banner">Amendments</div>
     <main>
-        <p>
-         Amendments are detalied in Article 10 of the Constitution.
-        </p>
-        <p>
-         Ratified Amendments:
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/amendments/amendment_1.pdf">
-          First Article of Amendment
-         </a>
-        </p>
-        <p>
-         Proposed Amendments:
-        </p>
-        <br/>
+        <p>Amendments are detalied in Article 10 of the Constitution.</p>
+        <div id="document-list"><p>Loading...</p></div>
     </main>
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("document-list");
+    try {
+        const response = await fetch("/government/amendments.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error("The JSON file must contain an array.");
+        container.replaceChildren();
+        let lastStatus = null;
+        entries.forEach(entry => {
+            const status = entry.status || "Ratified";
+            if (status !== lastStatus) {
+                const heading = document.createElement("p");
+                heading.textContent = status + " Amendments:";
+                container.append(heading); lastStatus = status;
+            }
+            const p = document.createElement("p");
+            const a = document.createElement("a");
+            a.href = entry.url; a.textContent = entry.title;
+            a.target = "_blank"; a.rel = "noopener noreferrer";
+            p.append(a); container.append(p);
+        });
+    } catch (error) {
+        container.textContent = "Error loading documents: " + error.message;
+        console.error(error);
+    }
+});
+</script>
 </body>
 </html>

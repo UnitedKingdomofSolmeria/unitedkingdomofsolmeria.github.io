@@ -20,19 +20,34 @@
     </div>
     <div class="banner">Executive Orders</div>
     <main>
-        <p>
-         <a href="https://files.solmeria.org/executiveorders/EO_1-1.pdf">
-          Num 1-1
-         </a>
-         . - An Executive Order to direct the Ministry of Citizen Affairs to use the Google Sheets database for citizen data (July 16, 2026)
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/executiveorders/WRIT_OF_ELECTION_1-2.pdf">
-          Num 1-2.
-         </a>
-         - An Executive Order to issue a Writ of Election for the First Seat in the House of Assembly
-        </p>
+        <p>Executive Orders issued by the Government of Solmeria.</p>
+        <div id="document-list"><p>Loading...</p></div>
     </main>
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("document-list");
+    try {
+        const response = await fetch("/government/executive-orders.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error("The JSON file must contain an array.");
+        container.replaceChildren();
+        entries.forEach(entry => {
+            const p = document.createElement("p");
+            const a = document.createElement("a");
+            a.href = entry.url; a.textContent = entry.number || entry.title;
+            a.target = "_blank"; a.rel = "noopener noreferrer";
+            p.append(a, document.createTextNode(" - " + entry.title));
+            if (entry.date) p.append(document.createTextNode(" (" + entry.date + ")"));
+            container.append(p);
+        });
+    } catch (error) {
+        container.textContent = "Error loading documents: " + error.message;
+        console.error(error);
+    }
+});
+</script>
 </body>
 </html>

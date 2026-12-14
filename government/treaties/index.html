@@ -20,25 +20,35 @@
     </div>
     <div class="banner">Treaties</div>
     <main>
-        <h1>
-         A List of International Treaties, Conventions, and Agreements to Which the United Kingdom of Solmeria is a Party
-        </h1>
-        <p>
-         Name of Treaty/Convention/Agreement - Date of becoming a party
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/treaties/monotevideo_convention.html">
-          Montevideo Convention on the Rights and Duties of States (1933)
-         </a>
-         - August 21, 2026
-        </p>
-        <p>
-         <a href="https://files.solmeria.org/treaties/UDHR.html">
-          Universal Declaration of Human Rights (1948)
-         </a>
-         - August 22, 2026
-        </p>
+        <h1>A List of International Treaties, Conventions, and Agreements to Which the United Kingdom of Solmeria is a Party</h1>
+        <p>Name of Treaty/Convention/Agreement - Date of becoming a party</p>
+        <div id="document-list"><p>Loading...</p></div>
     </main>
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+
+<script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("document-list");
+    try {
+        const response = await fetch("/government/treaties.json");
+        if (!response.ok) throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        const entries = await response.json();
+        if (!Array.isArray(entries)) throw new Error("The JSON file must contain an array.");
+        container.replaceChildren();
+        entries.forEach(entry => {
+            const p = document.createElement("p");
+            const a = document.createElement("a");
+            a.href = entry.url; a.textContent = entry.title;
+            a.target = "_blank"; a.rel = "noopener noreferrer";
+            p.append(a);
+            if (entry.date) p.append(document.createTextNode(" - " + entry.date));
+            container.append(p);
+        });
+    } catch (error) {
+        container.textContent = "Error loading documents: " + error.message;
+        console.error(error);
+    }
+});
+</script>
 </body>
 </html>
