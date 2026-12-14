@@ -1,18 +1,5 @@
 [
   {
-    "month": "December 2026",
-    "entries": [
-      {
-        "date": "2026-12-02",
-        "designation": "",
-        "type": "Parliament Act",
-        "title": "National Security Acts, 2026",
-        "url": "https://files.solmeria.org/laws/december2026/National_Security_Acts%2C_2026.pdf",
-        "note": "As the document was printed, the signatures were unavailable and a President Pro Tempore was the Presiding Officer."
-      }
-    ]
-  },
-  {
     "month": "November 2026",
     "entries": [
       {
@@ -425,5 +412,18 @@
         "url": "https://docs.google.com/document/d/1z9Aw2oxK6B_DFwTjx8Uikr3X4plTPlCWRRkib1QDS2Q/edit?usp=sharing"
       }
     ]
+  },
+  {
+    "month": "December 2026",
+    "entries": [
+      {
+        "date": "2026-12-02",
+        "designation": "A",
+        "type": "Parliament Act",
+        "title": "National Security Acts, 2026",
+        "url": "https://files.solmeria.org/laws/december2026/National_Security_Acts%2C_2026.pdf",
+        "note": "As the document was printed, the signatures were unavailable and a President Pro Tempore was the Presiding Officer."
+      }
+    ]
   }
-]
+]\n
