@@ -44,7 +44,7 @@
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
 
     <script>
-        fetch("./laws.json")
+        fetch("/government/laws/laws.json")
             .then(response => {
                 if (!response.ok) throw new Error("Could not load laws.json.");
                 return response.json();
