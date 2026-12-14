@@ -44,52 +44,69 @@
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
 
     <script>
-        fetch("/government/laws/laws.json")
-            .then(response => {
-                if (!response.ok) throw new Error("Could not load laws.json.");
-                return response.json();
-            })
-            .then(months => {
-                const container = document.getElementById("laws-list");
-                container.replaceChildren();
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("laws-list");
 
-                months.forEach(month => {
-                    const heading = document.createElement("h2");
-                    heading.textContent = `Royal Decrees & Parliament Acts of ${month.month}`;
-                    container.appendChild(heading);
+    try {
+        const response = await fetch("/government/laws/laws.json");
 
-                    month.entries.forEach(entry => {
-                        const paragraph = document.createElement("p");
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
 
-                        const labelParts = [entry.type, entry.date];
-                        if (entry.designation) labelParts.push(entry.designation);
-                        if (entry.number) labelParts.push(entry.number);
+        const months = await response.json();
 
-                        const label = document.createElement("span");
-                        label.textContent = labelParts.join(" ");
-                        paragraph.appendChild(label);
-                        paragraph.appendChild(document.createTextNode(" - "));
+        if (!Array.isArray(months)) {
+            throw new Error("The JSON is not an array.");
+        }
 
-                        const link = document.createElement("a");
-                        link.href = entry.url;
-                        link.textContent = entry.title;
-                        link.target = "_blank";
-                        link.rel = "noopener noreferrer";
-                        paragraph.appendChild(link);
+        container.replaceChildren();
 
-                        if (entry.note) {
-                            paragraph.appendChild(document.createTextNode(" (" + entry.note + ")"));
-                        }
+        months.forEach(month => {
+            const heading = document.createElement("h2");
+            heading.textContent =
+                `Royal Decrees & Parliament Acts of ${month.month}`;
+            container.appendChild(heading);
 
-                        container.appendChild(paragraph);
-                    });
-                });
-            })
-            .catch(error => {
-                const container = document.getElementById("laws-list");
-                container.textContent = "The laws could not be loaded. Please check that laws.json is in the same folder as this page.";
-                console.error(error);
+            month.entries.forEach(entry => {
+                const paragraph = document.createElement("p");
+
+                const labelParts = [entry.type, entry.date];
+                if (entry.designation) labelParts.push(entry.designation);
+                if (entry.number) labelParts.push(entry.number);
+
+                const label = document.createElement("span");
+                label.textContent = labelParts.join(" ");
+
+                const link = document.createElement("a");
+                link.href = entry.url;
+                link.textContent = entry.title;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                paragraph.append(
+                    label,
+                    document.createTextNode(" - "),
+                    link
+                );
+
+                if (entry.note) {
+                    paragraph.append(
+                        document.createTextNode(" (" + entry.note + ")")
+                    );
+                }
+
+                container.appendChild(paragraph);
             });
-    </script>
+        });
+
+        console.log("Successfully loaded", months.length, "months.");
+
+    } catch (error) {
+        container.textContent = "Error loading laws: " + error.message;
+        console.error("Laws loading error:", error);
+    }
+});
+</script>
 </body>
 </html>
