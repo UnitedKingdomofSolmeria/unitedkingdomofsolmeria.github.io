@@ -1,418 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Laws - United Kingdom of Solmeria</title>
-<link rel="icon" href="../../static/img/icon.png">
-<link rel="stylesheet" href="../../static/css/index.css?v=2">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laws - United Kingdom of Solmeria</title>
+    <link rel="icon" href="../../static/img/icon.png">
+    <link rel="stylesheet" href="../../static/css/index.css?v=2">
 </head>
 <body>
     <div class="nav-bar">
         <div class="nav-brand">
-    <img src="/static/img/coa_seal.png" alt="Solmeria Seal">
-    <span>United Kingdom of Solmeria</span>
-</div>
+            <img src="/static/img/coa_seal.png" alt="Solmeria Seal">
+            <span>United Kingdom of Solmeria</span>
+        </div>
         <nav class="nav-links" id="nav-links"></nav>
         <script>
-            fetch("../../static/nav.html").then(r => r.text()).then(h => document.getElementById("nav-links").innerHTML = h);
+            fetch("../../static/nav.html")
+                .then(response => {
+                    if (!response.ok) throw new Error("Could not load navigation.");
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById("nav-links").innerHTML = html;
+                })
+                .catch(error => console.error(error));
         </script>
     </div>
+
     <div class="banner">Laws</div>
+
     <main>
         <p>
-         This page is set up for the Royal Decree and Parliament acts from the months since we became a Monarchy and create this website. The laws are listed from the first to last laws.
+            This page lists the Royal Decrees and Parliament Acts adopted since the
+            establishment of the Monarchy and the creation of this website. The laws
+            are listed from newest to oldest.
         </p>
-        <h2>
-         Royal Decrees &amp; Parliament Acts of December 2026
-        </h2>
-        <p>
-         <a href="https://files.solmeria.org/laws/december2026/National_Security_Acts%2C_2026.pdf">
-          2026-12-02 National Security Acts, 2026
-         </a>
-         (as the document was printed the signature's are unavailable and a President Pro Tempore was the Presiding Offcier)
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of November 2026
-        </h2>
-        <p>
-         2026-11-11 M-A -
-         <a href="https://files.solmeria.org/laws/november2026/Minister_Appointment_Decree%2C_2026.pdf">
-          Minister Appointment Decree, 2026
-         </a>
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of October 2026
-        </h2>
-        <p>
-         2026-10-03 M-A -
-         <a href="https://files.solmeria.org/laws/october2026/Official_Ministers%27_Names_Decree%2C_2026.pdf">
-          Official Ministers' Names Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-10-08 M-A  -
-         <a href="https://files.solmeria.org/laws/october2026/Prime_Minister_Authorization_Decree%2C_2026.pdf">
-          Prime Minister Authorization Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-10-16 M-A -
-         <a href="https://files.solmeria.org/laws/october2026/Ministry_of_Public_Media_Decree%2C_2026.pdf">
-          Ministry of Public Media Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-10-16 M-B -
-         <a href="https://files.solmeria.org/laws/october2026/Minister_Reappointment_Decree%2C_2026.pdf">
-          Minister Reappointment Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-10-29 M-A -
-         <a href="https://files.solmeria.org/laws/october2026/Ministry_Decrees%2C_2026.pdf">
-          Ministry Decrees, 2026
-         </a>
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of Semtember 2026
-        </h2>
-        <p>
-         2026-09-11 M-A -
-         <a href="https://files.solmeria.org/laws/september2026/Ministry_of_Telecommunications_Rename_Decree%2C_2026.pdf">
-          Ministry of Telecommunications Rename Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-09-12 M-A -
-         <a href="https://files.solmeria.org/laws/september2026/Assembly_Seating_and_Election_Decree%2C_2026.pdf">
-          Assembly Seating and Election Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-09-21 M-A -
-         <a href="https://files.solmeria.org/laws/september2026/Minister_of_the_Center_of_Foreign_Intelligence_Rename_Decree%2C_2026.pdf">
-          Minister of the Center of Foreign Intelligence Rename Decree, 2026
-         </a>
-        </p>
-        <p>
-         2026-09-28 M-A -
-         <a href="https://files.solmeria.org/laws/september2026/House%20of%20Assembly%20Uniform%20Election%20and%20Rules%20Act%2C%202026.pdf">
-          House of Assembly Uniform Election and Rules Decree, 2026
-         </a>
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of August 2026
-        </h2>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/Flag_Bearer_Decree.pdf">
-          2026-08-03 M-A
-         </a>
-         - Flag Bearer Decree, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/Flag_Beaer_Appointment_Decree.pdf">
-          2026-08-03 M-B
-         </a>
-         - Flag Bearer Appointment Decree, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/Ministry%20Name%20Change%20Decree%202026.pdf">
-          2026-08-06 M-A
-         </a>
-         - Ministry Name Change Decree 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/National_Currency_Decree_2026.pdf">
-          2026-08-06 M-B
-         </a>
-         - National Currency Decree 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/War_Powers_Resolution_2026.pdf">
-          2026-08-07 M-A
-         </a>
-         - War Powers Resolution, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/National_Media_Ministry_Repeal_Decree%2C_2026.pdf">
-          2026-08-15 M-A
-         </a>
-         - National Media Ministry Repeal Decree, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/Official_Coat_of_Arms_and_Seal_Decree%2C_2026.pdf">
-          2026-08-18 M-A
-         </a>
-         - Official Coat of Arms and Seal Decree, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/Uniform_Time_Decree%2C_2026.pdf">
-          2026-08-21 M-A
-         </a>
-         - Uniform Time Decree, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/War_Powers_Resolution%2C_2026.pdf">
-          2026-08-22 M-A
-         </a>
-         - War Powers Resolution, 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/august2026/Capital_City_Decree%2C_2026.pdf">
-          2026-08-29 M-A
-         </a>
-         - Capital City Decree, 2026
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of July 2026
-        </h2>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1NXZ_ZHPiz7E38TvAI_89wLg8hLdk0VoLdhvrQ86uKm8/edit?usp=sharing">
-          2026-07-05 M-A
-         </a>
-         - Emergency Broadcast System &amp; Weather Radio Decree
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1m6m1bQPnOrkTrTmzFYYuoRh0nTj2LdiD/edit?usp=sharing&amp;ouid=102743135406332479554&amp;rtpof=true&amp;sd=true">
-          2026-07-07 M-A
-         </a>
-         - Establishing a Streamlined Admission Procedure for States by Constitutional Submission
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Dissolution%20of%20the%20Democratic%20Republic%20of%20New%20Burlington.pdf">
-          2026-07-08 M-A
-         </a>
-         - Dissolution of the Democratic Republic of New Burlington
-        </p>
-        <p>
-         Executive Order/Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Executive%20Order%201%20of%20DRNB_%20Disbanding.pdf">
-          No 1.
-         </a>
-         /
-         <a href="https://files.solmeria.org/laws/july2026/Executive%20Order%201%20of%20DRNB_%20Disbanding.pdf">
-          2026-07-08 M-B
-         </a>
-         - ORDER OF DISSOLUTION OF THE DEMOCRATIC REPUBLIC OF NEW BURLINGTON
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Royal_Decree_2026-07-12_M-A.pdf">
-          2026-07-12 M-A
-         </a>
-         - Decree Ratifying the Constitution of the Federated Kingdom of Solmeria and Transitioning the Kingdom's Governance
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Habeas_Corpus_Decree.pdf">
-          2026-07-12 M-B
-         </a>
-         - Habeas Corpus Decree
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/War_Powers_Resolution_of_2026.pdf">
-          2026-07-13 M-A
-         </a>
-         - War Powers Resolution of 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Executive_Orders_Decree_of_2026.pdf">
-          2026-07-13 M-B
-         </a>
-         - Executive Orders Decree of 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/MINISTRY%20ESTABLISHMENT%20%28REVISED%29%20MINISTRY%20OF%20TELECOMMUNICATIONS.pdf">
-          2026-07-15 M-A
-         </a>
-         - MINISTRY ESTABLISHMENT (REVISED) MINISTRY OF TELECOMMUNICATIONS
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Head_of_Federal_Agency_Rename_Decree_of_2026.pdf">
-          2026-07-15 M-B
-         </a>
-         - Head of Federal Agency Rename Decree of 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Short_TItles_Act_2026.pdf">
-          2026-07-19 M-A
-         </a>
-         - Short Titles Act 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://files.solmeria.org/laws/july2026/Provincial_Council_Operations_Decree.pdf">
-          2026-07-23 M-A
-         </a>
-         - Provincial Council Operations Decree 2026
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of June 2026
-        </h2>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1PlKA_BexyRdVh5glX0UjzLP3W4gsHzQgdAU5hdYuYvg/edit?usp=sharing">
-          2026-06-07 M-A
-         </a>
-         - Acts of the Oath of the Federal Government
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1EZ_T9bwxYGxr308wNruus_40agEp-14vG57DmGoZ8bo/edit?usp=sharing">
-          2026-06-18 M-A
-         </a>
-         - Pre-sitting Amendment of 2026-06-07 M-A
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1ovp-TpX8QjpWjHOrWHf2Rx8VXKXMBW3W/edit?usp=sharing&amp;ouid=112170343801954500706&amp;rtpof=true&amp;sd=true">
-          2026-06-18 M-B
-         </a>
-         -  State Organize Decree of 2026
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1luK7-9hn8cWRA5Uft0_PAridyhgEbyFk4CUyfVvJGTM/edit?usp=sharing">
-          2026-06-18 M-C
-         </a>
-         - ADMISSION OF THE DEMOCRATIC REPUBLIC OF NEW BURLINGTON AS A STATE OF THE KINGDOM
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1kNepSEI4OVy-TzUfPhfc_oH4SPsmLHNvZ6cEJBxIyZ8/edit?usp=sharing">
-          2026-06-20 M-A
-         </a>
-         - Official Language Decree
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1edZGVY58D-_cYpqHm19AXY89oxUyv0HGhUxnAN24JBo/edit?usp=sharing">
-          2026-06-26 M-A
-         </a>
-         - Territory Organize Decree
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/19WLNxRwtDWyZKAuh3PjYA9fGgKbnmRln/edit?usp=sharing&amp;ouid=112170343801954500706&amp;rtpof=true&amp;sd=true">
-          2026-06-28 M-A
-         </a>
-         - Second Constitution Decree
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/1kpJLW9hkpjxW394qqoqekEs1UWOoT7w7opNKxrEH1yI/edit?usp=sharing">
-          2026-06-29 M-A
-         </a>
-         - Ministry of Telecommunications Reissuane Decree
-        </p>
-        <p>
-         Royal Decree
-         <a href="https://docs.google.com/document/d/149HuXYlddM8GJ1zsGgV0C2TJqyRLXMz-ZU6w286JvDM/edit?usp=sharing">
-          2026-06-29 M-B
-         </a>
-         - National Media Ministry Decree
-        </p>
-        <h2>
-         Royal Decrees &amp; Parliament Bills of May 2026
-        </h2>
-        <p>
-         <a href="https://docs.google.com/document/d/1Tqbd4DZAEoej13ilPC5nfm6rDe0EYPKyqgByXkZ4hbA/edit?usp=sharing">
-          Royal Decree 2026-05-14 A
-         </a>
-         - National Flag &amp; National Seal
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1T1BLU7hRzVd3Md8D-kziroBQDI5LTVZDLXtNmzGzR9w/edit?usp=sharing">
-          Royal Decree 2026-05-14 B
-         </a>
-         - Power Resolution Accords
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1eVbYrtY1qFKCixuSWCFpFHKpZbfqElus8JYFIbjGScU/edit?usp=sharing">
-          Royal Decree 2026-05-16 A
-         </a>
-         - National Currency Order
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1B7YXhpfNewo-bEXUXATwp00_pU8DtdnnyRlhUEj2G_M/edit?usp=sharing">
-          Royal Decree 2026-05-17 A
-         </a>
-         - MINISTRY OF FOREIGN RELATIONS
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/15k1EWKsPWeeAA6FESsZObvVBd-XELmASWR1rtLLsaeY/edit?usp=sharing">
-          Royal Decree 2026-05-17 B
-         </a>
-         - MINISTRY OF CITIZEN AFFAIRS
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1Azd40LNKEYq_mnlhAEmgPIYFYN-NfivRMwm2FNWW7V4/edit?usp=sharing">
-          Royal Decree 2026-05-17 C
-         </a>
-         - MINISTRY OF THE FEDERAL TREASURY
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1aWi26pBjM5D_haX34P8n8IP2_fR9kvgcVDSuO2ZW4AI/edit?usp=sharing">
-          Royal Decree 2026-05-17 D
-         </a>
-         - MINISTRY OF THE ARMED FORCES
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1iHu4oS4o1CG6okxroUTW720aRTHRkKIl_YDTHVsafKk/edit?usp=sharing">
-          Royal Decree 2026-05-17 E
-         </a>
-         - CENTER OF FOREIGN INTELLIGENCE
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/12GVdq5ylval--SStpKKUmsTHD9gia5Mi83f3ctWTOlU/edit?usp=sharing">
-          Royal Decree 2026-05-17 F
-         </a>
-         - FEDERAL JUSTICE MINISTRY
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1U0RSpi1aviiJYoYXnsAGahw4fwXFnoEJi9Gczg0h8O0/edit?usp=sharing">
-          Royal Decree 2026-05-17 G
-         </a>
-         - MINISTRY OF TELECOMMUNICATIONS
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1ipin3kUc1Hq443EkhAX1KT6ozPiB8jmogktZTawSuS8/edit?usp=sharing">
-          Royal Decree 2026-05-17 H
-         </a>
-         - MINISTERIAL APPOINTMENTS
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/10resOChvC7KWSeaHOlUVJVc6PFfX8EENuB8KudODE8A/edit?usp=sharing">
-          Royal Decree 2026-05-28 A
-         </a>
-         -  CONSTITUTIONAL TRANSITION
-        </p>
-        <p>
-         <a href="https://docs.google.com/document/d/1z9Aw2oxK6B_DFwTjx8Uikr3X4plTPlCWRRkib1QDS2Q/edit?usp=sharing">
-          Royal Decree 2026-05-28 B
-         </a>
-         - PARLIAMENTARY SEATING &amp; ESTABLISHMENT OF THE COUNCIL OF MINISTERS
-        </p>
+
+        <div id="laws-list">
+            <p>Loading laws...</p>
+        </div>
     </main>
+
     <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+
+    <script>
+        fetch("./laws.json")
+            .then(response => {
+                if (!response.ok) throw new Error("Could not load laws.json.");
+                return response.json();
+            })
+            .then(months => {
+                const container = document.getElementById("laws-list");
+                container.replaceChildren();
+
+                months.forEach(month => {
+                    const heading = document.createElement("h2");
+                    heading.textContent = `Royal Decrees & Parliament Acts of ${month.month}`;
+                    container.appendChild(heading);
+
+                    month.entries.forEach(entry => {
+                        const paragraph = document.createElement("p");
+
+                        const labelParts = [entry.type, entry.date];
+                        if (entry.designation) labelParts.push(entry.designation);
+                        if (entry.number) labelParts.push(entry.number);
+
+                        const label = document.createElement("span");
+                        label.textContent = labelParts.join(" ");
+                        paragraph.appendChild(label);
+                        paragraph.appendChild(document.createTextNode(" - "));
+
+                        const link = document.createElement("a");
+                        link.href = entry.url;
+                        link.textContent = entry.title;
+                        link.target = "_blank";
+                        link.rel = "noopener noreferrer";
+                        paragraph.appendChild(link);
+
+                        if (entry.note) {
+                            paragraph.appendChild(document.createTextNode(" (" + entry.note + ")"));
+                        }
+
+                        container.appendChild(paragraph);
+                    });
+                });
+            })
+            .catch(error => {
+                const container = document.getElementById("laws-list");
+                container.textContent = "The laws could not be loaded. Please check that laws.json is in the same folder as this page.";
+                console.error(error);
+            });
+    </script>
 </body>
 </html>
