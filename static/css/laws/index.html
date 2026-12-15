@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Laws - United Kingdom of Solmeria</title>
+    <link rel="icon" href="../../static/img/icon.png">
+    <link rel="stylesheet" href="../../static/css/index.css?v=2">
+</head>
+<body>
+    <div class="nav-bar">
+        <div class="nav-brand">
+            <img src="/static/img/coa_seal.png" alt="Solmeria Seal">
+            <span>United Kingdom of Solmeria</span>
+        </div>
+        <nav class="nav-links" id="nav-links"></nav>
+        <script>
+            fetch("../../static/nav.html")
+                .then(response => {
+                    if (!response.ok) throw new Error("Could not load navigation.");
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById("nav-links").innerHTML = html;
+                })
+                .catch(error => console.error(error));
+        </script>
+    </div>
+
+    <div class="banner">Laws</div>
+
+    <main>
+        <p>
+            This page lists the Royal Decrees and Parliament Acts adopted since the
+            establishment of the Monarchy and the creation of this website. The laws
+            are listed from newest to oldest.
+        </p>
+
+        <div id="laws-list">
+            <p>Loading laws...</p>
+        </div>
+    </main>
+
+    <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
+
+    <script>
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("laws-list");
+
+    try {
+        const response = await fetch("/government/laws.json");
+
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
+
+        const months = await response.json();
+
+        if (!Array.isArray(months)) {
+            throw new Error("The JSON is not an array.");
+        }
+
+        container.replaceChildren();
+
+        months.forEach(month => {
+            const heading = document.createElement("h2");
+            heading.textContent =
+                `Royal Decrees & Parliament Acts of ${month.month}`;
+            container.appendChild(heading);
+
+            month.entries.forEach(entry => {
+                const paragraph = document.createElement("p");
+
+                const labelParts = [entry.type, entry.date];
+                if (entry.designation) labelParts.push(entry.designation);
+                if (entry.number) labelParts.push(entry.number);
+
+                const label = document.createElement("span");
+                label.textContent = labelParts.join(" ");
+
+                const link = document.createElement("a");
+                link.href = entry.url;
+                link.textContent = entry.title;
+                link.target = "_blank";
+                link.rel = "noopener noreferrer";
+
+                paragraph.append(
+                    label,
+                    document.createTextNode(" - "),
+                    link
+                );
+
+                if (entry.note) {
+                    paragraph.append(
+                        document.createTextNode(" (" + entry.note + ")")
+                    );
+                }
+
+                container.appendChild(paragraph);
+            });
+        });
+
+        console.log("Successfully loaded", months.length, "months.");
+
+    } catch (error) {
+        container.textContent = "Error loading laws: " + error.message;
+        console.error("Laws loading error:", error);
+    }
+});
+</script>
+</body>
+</html>
