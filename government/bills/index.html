@@ -1,72 +1,110 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Bills | United Kingdom of Solmeria</title>
-    <link rel="stylesheet" href="/static/css/style.css">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Bills - United Kingdom of Solmeria</title>
+    <link rel="icon" href="../../static/img/icon.png">
+    <link rel="stylesheet" href="../../static/css/index.css?v=2">
 </head>
 <body>
-    <div id="nav"></div>
+    <div class="nav-bar">
+        <div class="nav-brand">
+            <img src="/static/img/coa_seal.png" alt="Solmeria Seal">
+            <span>United Kingdom of Solmeria</span>
+        </div>
+        <nav class="nav-links" id="nav-links"></nav>
+        <script>
+            fetch("../../static/nav.html")
+                .then(response => {
+                    if (!response.ok) throw new Error("Could not load navigation.");
+                    return response.text();
+                })
+                .then(html => {
+                    document.getElementById("nav-links").innerHTML = html;
+                })
+                .catch(error => console.error(error));
+        </script>
+    </div>
+
+    <div class="banner">Bills</div>
 
     <main>
-        <h1>Bills</h1>
-        <div id="bills"></div>
+        <p>
+            This page lists the Bills introduced in the Parliament of the
+            United Kingdom of Solmeria. The Bills are listed from newest to oldest.
+        </p>
+
+        <div id="bills-list">
+            <p>Loading bills...</p>
+        </div>
     </main>
 
-    <div id="footer"></div>
+    <footer>© 2026 Government of the United Kingdom of Solmeria · All Rights Reserved.</footer>
 
     <script>
-        fetch("/static/nav.html")
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("nav").innerHTML = data;
-            });
+document.addEventListener("DOMContentLoaded", async () => {
+    const container = document.getElementById("bills-list");
 
-        fetch("/static/footer.html")
-            .then(response => response.text())
-            .then(data => {
-                document.getElementById("footer").innerHTML = data;
-            });
+    try {
+        const response = await fetch("/government/bills.json");
 
-        fetch("/government/bills.json")
-            .then(response => response.json())
-            .then(bills => {
-                const container = document.getElementById("bills");
+        if (!response.ok) {
+            throw new Error(`HTTP ${response.status}: ${response.statusText}`);
+        }
 
-                if (bills.length === 0) {
-                    container.innerHTML = "<p>There are currently no bills.</p>";
-                    return;
-                }
+        const bills = await response.json();
 
-                bills.forEach(bill => {
-                    const item = document.createElement("p");
-                    const link = document.createElement("a");
+        if (!Array.isArray(bills)) {
+            throw new Error("The JSON is not an array.");
+        }
 
-                    link.href = bill.url;
-                    link.textContent = bill.title;
-                    item.appendChild(link);
+        container.replaceChildren();
 
-                    if (bill.date) {
-                        item.appendChild(
-                            document.createTextNode(" — " + bill.date)
-                        );
-                    }
+        bills.forEach(bill => {
+            const paragraph = document.createElement("p");
 
-                    if (bill.note) {
-                        const note = document.createElement("p");
-                        note.textContent = bill.note;
-                        item.appendChild(note);
-                    }
+            const labelParts = [];
+            if (bill.type) labelParts.push(bill.type);
+            if (bill.date) labelParts.push(bill.date);
+            if (bill.designation) labelParts.push(bill.designation);
+            if (bill.number) labelParts.push(bill.number);
 
-                    container.appendChild(item);
-                });
-            })
-            .catch(error => {
-                document.getElementById("bills").textContent =
-                    "Unable to load bills.";
-                console.error(error);
-            });
-    </script>
+            const label = document.createElement("span");
+            label.textContent = labelParts.join(" ");
+
+            const link = document.createElement("a");
+            link.href = bill.url;
+            link.textContent = bill.title;
+            link.target = "_blank";
+            link.rel = "noopener noreferrer";
+
+            if (labelParts.length > 0) {
+                paragraph.append(
+                    label,
+                    document.createTextNode(" - "),
+                    link
+                );
+            } else {
+                paragraph.append(link);
+            }
+
+            if (bill.note) {
+                paragraph.append(
+                    document.createTextNode(" (" + bill.note + ")")
+                );
+            }
+
+            container.appendChild(paragraph);
+        });
+
+        console.log("Successfully loaded", bills.length, "bills.");
+
+    } catch (error) {
+        container.textContent = "Error loading bills: " + error.message;
+        console.error("Bills loading error:", error);
+    }
+});
+</script>
 </body>
 </html>
