@@ -3,39 +3,39 @@
     "month": "December 2026",
     "entries": [
       {
-        "title": "New Short Title Decree 2026",
-        "url": "https://files.solmeria.org/laws/december2026/New%20Short%20Title%20Decree%202026.pdf",
-        "date": "2026-12-24",
-        "designation": "M-A",
-        "type": "Royal Decree"
-      },
-      {
-        "title": "Classified Information Protection Authorized Officers Decree 2026",
-        "url": "https://files.solmeria.org/laws/december2026/Classified%20Information%20Protection%20Authorized%20Officers%20Decree%202026.pdf",
         "date": "2026-12-24",
         "designation": "M-B",
-        "type": "Royal Decree"
+        "type": "Royal Decree",
+        "title": "Classified Information Protection Authorized Officers Decree 2026",
+        "url": "https://files.solmeria.org/laws/december2026/Classified%20Information%20Protection%20Authorized%20Officers%20Decree%202026.pdf"
       },
       {
-        "title": "Holiday Act 2026",
-        "url": "https://files.solmeria.org/laws/december2026/Holidays%20Act%202026.pdf",
+        "date": "2026-12-24",
+        "designation": "M-A",
+        "type": "Royal Decree",
+        "title": "New Short Title Decree 2026",
+        "url": "https://files.solmeria.org/laws/december2026/New%20Short%20Title%20Decree%202026.pdf"
+      },
+      {
         "date": "2026-12-19",
         "designation": "A",
-        "type": "Parliament Act"
+        "type": "Parliament Act",
+        "title": "Holiday Act 2026",
+        "url": "https://files.solmeria.org/laws/december2026/Holidays%20Act%202026.pdf"
       },
       {
-        "title": "Director of the Central Intelligence and Investigation Bureau Appointment Decree 2026",
-        "url": "https://files.solmeria.org/laws/december2026/Director%20of%20the%20Central%20Intelligence%20and%20Investigation%20Bureau%20Appointment%20Decree%202026.pdf",
         "date": "2026-12-15",
         "designation": "M-A",
-        "type": "Royal Decree"
+        "type": "Royal Decree",
+        "title": "Director of the Central Intelligence and Investigation Bureau Appointment Decree 2026",
+        "url": "https://files.solmeria.org/laws/december2026/Director%20of%20the%20Central%20Intelligence%20and%20Investigation%20Bureau%20Appointment%20Decree%202026.pdf"
       },
       {
-        "title": "Central Intelligence and Investigation Bureau Decree 2026",
-        "url": "https://files.solmeria.org/laws/december2026/Central%20Intelligence%20and%20Investigation%20Bureau%20Decree%202026.pdf",
         "date": "2026-12-14",
         "designation": "M-A",
-        "type": "Royal Decree"
+        "type": "Royal Decree",
+        "title": "Central Intelligence and Investigation Bureau Decree 2026",
+        "url": "https://files.solmeria.org/laws/december2026/Central%20Intelligence%20and%20Investigation%20Bureau%20Decree%202026.pdf"
       },
       {
         "date": "2026-12-02",
@@ -71,17 +71,17 @@
       },
       {
         "date": "2026-10-16",
-        "designation": "M-A",
-        "type": "Royal Decree",
-        "title": "Ministry of Public Media Decree, 2026",
-        "url": "https://files.solmeria.org/laws/october2026/Ministry_of_Public_Media_Decree%2C_2026.pdf"
-      },
-      {
-        "date": "2026-10-16",
         "designation": "M-B",
         "type": "Royal Decree",
         "title": "Minister Reappointment Decree, 2026",
         "url": "https://files.solmeria.org/laws/october2026/Minister_Reappointment_Decree%2C_2026.pdf"
+      },
+      {
+        "date": "2026-10-16",
+        "designation": "M-A",
+        "type": "Royal Decree",
+        "title": "Ministry of Public Media Decree, 2026",
+        "url": "https://files.solmeria.org/laws/october2026/Ministry_of_Public_Media_Decree%2C_2026.pdf"
       },
       {
         "date": "2026-10-08",
@@ -179,24 +179,17 @@
       },
       {
         "date": "2026-08-06",
-        "designation": "M-A",
-        "type": "Royal Decree",
-        "title": "Ministry Name Change Decree 2026",
-        "url": "https://files.solmeria.org/laws/august2026/Ministry%20Name%20Change%20Decree%202026.pdf"
-      },
-      {
-        "date": "2026-08-06",
         "designation": "M-B",
         "type": "Royal Decree",
         "title": "National Currency Decree 2026",
         "url": "https://files.solmeria.org/laws/august2026/National_Currency_Decree_2026.pdf"
       },
       {
-        "date": "2026-08-03",
+        "date": "2026-08-06",
         "designation": "M-A",
         "type": "Royal Decree",
-        "title": "Flag Bearer Decree, 2026",
-        "url": "https://files.solmeria.org/laws/august2026/Flag_Bearer_Decree.pdf"
+        "title": "Ministry Name Change Decree 2026",
+        "url": "https://files.solmeria.org/laws/august2026/Ministry%20Name%20Change%20Decree%202026.pdf"
       },
       {
         "date": "2026-08-03",
@@ -204,6 +197,13 @@
         "type": "Royal Decree",
         "title": "Flag Bearer Appointment Decree, 2026",
         "url": "https://files.solmeria.org/laws/august2026/Flag_Beaer_Appointment_Decree.pdf"
+      },
+      {
+        "date": "2026-08-03",
+        "designation": "M-A",
+        "type": "Royal Decree",
+        "title": "Flag Bearer Decree, 2026",
+        "url": "https://files.solmeria.org/laws/august2026/Flag_Bearer_Decree.pdf"
       }
     ]
   },
@@ -226,24 +226,17 @@
       },
       {
         "date": "2026-07-15",
-        "designation": "M-A",
-        "type": "Royal Decree",
-        "title": "Ministry Establishment (Revised) – Ministry of Telecommunications",
-        "url": "https://files.solmeria.org/laws/july2026/MINISTRY%20ESTABLISHMENT%20%28REVISED%29%20MINISTRY%20OF%20TELECOMMUNICATIONS.pdf"
-      },
-      {
-        "date": "2026-07-15",
         "designation": "M-B",
         "type": "Royal Decree",
         "title": "Head of Federal Agency Rename Decree of 2026",
         "url": "https://files.solmeria.org/laws/july2026/Head_of_Federal_Agency_Rename_Decree_of_2026.pdf"
       },
       {
-        "date": "2026-07-13",
+        "date": "2026-07-15",
         "designation": "M-A",
         "type": "Royal Decree",
-        "title": "War Powers Resolution of 2026",
-        "url": "https://files.solmeria.org/laws/july2026/War_Powers_Resolution_of_2026.pdf"
+        "title": "Ministry Establishment (Revised) – Ministry of Telecommunications",
+        "url": "https://files.solmeria.org/laws/july2026/MINISTRY%20ESTABLISHMENT%20%28REVISED%29%20MINISTRY%20OF%20TELECOMMUNICATIONS.pdf"
       },
       {
         "date": "2026-07-13",
@@ -253,11 +246,11 @@
         "url": "https://files.solmeria.org/laws/july2026/Executive_Orders_Decree_of_2026.pdf"
       },
       {
-        "date": "2026-07-12",
+        "date": "2026-07-13",
         "designation": "M-A",
         "type": "Royal Decree",
-        "title": "Decree Ratifying the Constitution of the Federated Kingdom of Solmeria and Transitioning the Kingdom's Governance",
-        "url": "https://files.solmeria.org/laws/july2026/Royal_Decree_2026-07-12_M-A.pdf"
+        "title": "War Powers Resolution of 2026",
+        "url": "https://files.solmeria.org/laws/july2026/War_Powers_Resolution_of_2026.pdf"
       },
       {
         "date": "2026-07-12",
@@ -267,11 +260,11 @@
         "url": "https://files.solmeria.org/laws/july2026/Habeas_Corpus_Decree.pdf"
       },
       {
-        "date": "2026-07-08",
+        "date": "2026-07-12",
         "designation": "M-A",
         "type": "Royal Decree",
-        "title": "Dissolution of the Democratic Republic of New Burlington",
-        "url": "https://files.solmeria.org/laws/july2026/Dissolution%20of%20the%20Democratic%20Republic%20of%20New%20Burlington.pdf"
+        "title": "Decree Ratifying the Constitution of the Federated Kingdom of Solmeria and Transitioning the Kingdom's Governance",
+        "url": "https://files.solmeria.org/laws/july2026/Royal_Decree_2026-07-12_M-A.pdf"
       },
       {
         "date": "2026-07-08",
@@ -280,6 +273,13 @@
         "title": "Order of Dissolution of the Democratic Republic of New Burlington",
         "url": "https://files.solmeria.org/laws/july2026/Executive%20Order%201%20of%20DRNB_%20Disbanding.pdf",
         "number": "No. 1"
+      },
+      {
+        "date": "2026-07-08",
+        "designation": "M-A",
+        "type": "Royal Decree",
+        "title": "Dissolution of the Democratic Republic of New Burlington",
+        "url": "https://files.solmeria.org/laws/july2026/Dissolution%20of%20the%20Democratic%20Republic%20of%20New%20Burlington.pdf"
       },
       {
         "date": "2026-07-07",
@@ -302,17 +302,17 @@
     "entries": [
       {
         "date": "2026-06-29",
-        "designation": "M-A",
-        "type": "Royal Decree",
-        "title": "Ministry of Telecommunications Reissuance Decree",
-        "url": "https://docs.google.com/document/d/1kpJLW9hkpjxW394qqoqekEs1UWOoT7w7opNKxrEH1yI/edit?usp=sharing"
-      },
-      {
-        "date": "2026-06-29",
         "designation": "M-B",
         "type": "Royal Decree",
         "title": "National Media Ministry Decree",
         "url": "https://docs.google.com/document/d/149HuXYlddM8GJ1zsGgV0C2TJqyRLXMz-ZU6w286JvDM/edit?usp=sharing"
+      },
+      {
+        "date": "2026-06-29",
+        "designation": "M-A",
+        "type": "Royal Decree",
+        "title": "Ministry of Telecommunications Reissuance Decree",
+        "url": "https://docs.google.com/document/d/1kpJLW9hkpjxW394qqoqekEs1UWOoT7w7opNKxrEH1yI/edit?usp=sharing"
       },
       {
         "date": "2026-06-28",
@@ -337,10 +337,10 @@
       },
       {
         "date": "2026-06-18",
-        "designation": "M-A",
+        "designation": "M-C",
         "type": "Royal Decree",
-        "title": "Pre-sitting Amendment of 2026-06-07 M-A",
-        "url": "https://docs.google.com/document/d/1EZ_T9bwxYGxr308wNruus_40agEp-14vG57DmGoZ8bo/edit?usp=sharing"
+        "title": "Admission of the Democratic Republic of New Burlington as a State of the Kingdom",
+        "url": "https://docs.google.com/document/d/1luK7-9hn8cWRA5Uft0_PAridyhgEbyFk4CUyfVvJGTM/edit?usp=sharing"
       },
       {
         "date": "2026-06-18",
@@ -351,10 +351,10 @@
       },
       {
         "date": "2026-06-18",
-        "designation": "M-C",
+        "designation": "M-A",
         "type": "Royal Decree",
-        "title": "Admission of the Democratic Republic of New Burlington as a State of the Kingdom",
-        "url": "https://docs.google.com/document/d/1luK7-9hn8cWRA5Uft0_PAridyhgEbyFk4CUyfVvJGTM/edit?usp=sharing"
+        "title": "Pre-sitting Amendment of 2026-06-07 M-A",
+        "url": "https://docs.google.com/document/d/1EZ_T9bwxYGxr308wNruus_40agEp-14vG57DmGoZ8bo/edit?usp=sharing"
       },
       {
         "date": "2026-06-07",
@@ -370,59 +370,24 @@
     "entries": [
       {
         "date": "2026-05-28",
-        "designation": "A",
-        "type": "Royal Decree",
-        "title": "Constitutional Transition",
-        "url": "https://docs.google.com/document/d/10resOChvC7KWSeaHOlUVJVc6PFfX8EENuB8KudODE8A/edit?usp=sharing"
-      },
-      {
-        "date": "2026-05-28",
         "designation": "B",
         "type": "Royal Decree",
         "title": "Parliamentary Seating & Establishment of the Council of Ministers",
         "url": "https://docs.google.com/document/d/1z9Aw2oxK6B_DFwTjx8Uikr3X4plTPlCWRRkib1QDS2Q/edit?usp=sharing"
       },
       {
-        "date": "2026-05-17",
+        "date": "2026-05-28",
         "designation": "A",
         "type": "Royal Decree",
-        "title": "Ministry of Foreign Relations",
-        "url": "https://docs.google.com/document/d/1B7YXhpfNewo-bEXUXATwp00_pU8DtdnnyRlhUEj2G_M/edit?usp=sharing"
+        "title": "Constitutional Transition",
+        "url": "https://docs.google.com/document/d/10resOChvC7KWSeaHOlUVJVc6PFfX8EENuB8KudODE8A/edit?usp=sharing"
       },
       {
         "date": "2026-05-17",
-        "designation": "B",
+        "designation": "H",
         "type": "Royal Decree",
-        "title": "Ministry of Citizen Affairs",
-        "url": "https://docs.google.com/document/d/15k1EWKsPWeeAA6FESsZObvVBd-XELmASWR1rtLLsaeY/edit?usp=sharing"
-      },
-      {
-        "date": "2026-05-17",
-        "designation": "C",
-        "type": "Royal Decree",
-        "title": "Ministry of the Federal Treasury",
-        "url": "https://docs.google.com/document/d/1Azd40LNKEYq_mnlhAEmgPIYFYN-NfivRMwm2FNWW7V4/edit?usp=sharing"
-      },
-      {
-        "date": "2026-05-17",
-        "designation": "D",
-        "type": "Royal Decree",
-        "title": "Ministry of the Armed Forces",
-        "url": "https://docs.google.com/document/d/1aWi26pBjM5D_haX34P8n8IP2_fR9kvgcVDSuO2ZW4AI/edit?usp=sharing"
-      },
-      {
-        "date": "2026-05-17",
-        "designation": "E",
-        "type": "Royal Decree",
-        "title": "Center of Foreign Intelligence",
-        "url": "https://docs.google.com/document/d/1iHu4oS4o1CG6okxroUTW720aRTHRkKIl_YDTHVsafKk/edit?usp=sharing"
-      },
-      {
-        "date": "2026-05-17",
-        "designation": "F",
-        "type": "Royal Decree",
-        "title": "Federal Justice Ministry",
-        "url": "https://docs.google.com/document/d/12GVdq5ylval--SStpKKUmsTHD9gia5Mi83f3ctWTOlU/edit?usp=sharing"
+        "title": "Ministerial Appointments",
+        "url": "https://docs.google.com/document/d/1ipin3kUc1Hq443EkhAX1KT6ozPiB8jmogktZTawSuS8/edit?usp=sharing"
       },
       {
         "date": "2026-05-17",
@@ -433,10 +398,45 @@
       },
       {
         "date": "2026-05-17",
-        "designation": "H",
+        "designation": "F",
         "type": "Royal Decree",
-        "title": "Ministerial Appointments",
-        "url": "https://docs.google.com/document/d/1ipin3kUc1Hq443EkhAX1KT6ozPiB8jmogktZTawSuS8/edit?usp=sharing"
+        "title": "Federal Justice Ministry",
+        "url": "https://docs.google.com/document/d/12GVdq5ylval--SStpKKUmsTHD9gia5Mi83f3ctWTOlU/edit?usp=sharing"
+      },
+      {
+        "date": "2026-05-17",
+        "designation": "E",
+        "type": "Royal Decree",
+        "title": "Center of Foreign Intelligence",
+        "url": "https://docs.google.com/document/d/1iHu4oS4o1CG6okxroUTW720aRTHRkKIl_YDTHVsafKk/edit?usp=sharing"
+      },
+      {
+        "date": "2026-05-17",
+        "designation": "D",
+        "type": "Royal Decree",
+        "title": "Ministry of the Armed Forces",
+        "url": "https://docs.google.com/document/d/1aWi26pBjM5D_haX34P8n8IP2_fR9kvgcVDSuO2ZW4AI/edit?usp=sharing"
+      },
+      {
+        "date": "2026-05-17",
+        "designation": "C",
+        "type": "Royal Decree",
+        "title": "Ministry of the Federal Treasury",
+        "url": "https://docs.google.com/document/d/1Azd40LNKEYq_mnlhAEmgPIYFYN-NfivRMwm2FNWW7V4/edit?usp=sharing"
+      },
+      {
+        "date": "2026-05-17",
+        "designation": "B",
+        "type": "Royal Decree",
+        "title": "Ministry of Citizen Affairs",
+        "url": "https://docs.google.com/document/d/15k1EWKsPWeeAA6FESsZObvVBd-XELmASWR1rtLLsaeY/edit?usp=sharing"
+      },
+      {
+        "date": "2026-05-17",
+        "designation": "A",
+        "type": "Royal Decree",
+        "title": "Ministry of Foreign Relations",
+        "url": "https://docs.google.com/document/d/1B7YXhpfNewo-bEXUXATwp00_pU8DtdnnyRlhUEj2G_M/edit?usp=sharing"
       },
       {
         "date": "2026-05-16",
@@ -447,17 +447,17 @@
       },
       {
         "date": "2026-05-14",
-        "designation": "A",
-        "type": "Royal Decree",
-        "title": "National Flag & National Seal",
-        "url": "https://docs.google.com/document/d/1Tqbd4DZAEoej13ilPC5nfm6rDe0EYPKyqgByXkZ4hbA/edit?usp=sharing"
-      },
-      {
-        "date": "2026-05-14",
         "designation": "B",
         "type": "Royal Decree",
         "title": "Power Resolution Accords",
         "url": "https://docs.google.com/document/d/1T1BLU7hRzVd3Md8D-kziroBQDI5LTVZDLXtNmzGzR9w/edit?usp=sharing"
+      },
+      {
+        "date": "2026-05-14",
+        "designation": "A",
+        "type": "Royal Decree",
+        "title": "National Flag & National Seal",
+        "url": "https://docs.google.com/document/d/1Tqbd4DZAEoej13ilPC5nfm6rDe0EYPKyqgByXkZ4hbA/edit?usp=sharing"
       }
     ]
   }
